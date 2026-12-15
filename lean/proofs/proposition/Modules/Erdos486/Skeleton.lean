@@ -140,8 +140,7 @@ theorem skeletonProduct_le (k : ℕ) :
   have hprod :
       skeletonProduct k ≤ ∏ i : Fin k, 2 ^ (2 * (k + i.val + 1) + 1) := by
     unfold skeletonProduct
-    exact Finset.prod_le_prod (fun _ _ ↦ Nat.zero_le _)
-      fun i _ ↦ skeletonPrime_le_twoPow k i
+    exact Finset.prod_le_prod (fun i _ ↦ skeletonPrime_le_twoPow k i)
   have hpow :
       (∏ i : Fin k, 2 ^ (2 * (k + i.val + 1) + 1)) =
         2 ^ (∑ i : Fin k, (2 * (k + i.val + 1) + 1)) := by
