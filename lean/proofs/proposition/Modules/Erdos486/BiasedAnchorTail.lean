@@ -128,7 +128,7 @@ theorem biasedBadAnchorAverage_le (j : ℕ)
       rw [fintypeAverage, Finset.sum_boole, htail]
     _ ≤ ((125 : ℚ) / 128) ^ (2 * biasedRadius j) := by
       have htail := fourColorTail_ratio_le_rat
-        (ι := Fin (biasedK j)) (biasedRadius j) (by simp [biasedK])
+        (ι := Fin (biasedK j)) (biasedRadius j) (by rw [Fintype.card_fin, biasedK])
       simpa only [Fintype.card_eq_nat_card] using htail
 
 end
