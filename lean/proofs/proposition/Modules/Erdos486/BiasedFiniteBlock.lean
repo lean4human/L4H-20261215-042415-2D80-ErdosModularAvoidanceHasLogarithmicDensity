@@ -238,12 +238,13 @@ private theorem biasedGoodMajorant_average_le {j : ℕ}
       simp [biasedGoodMajorant, hcollision]
     rw [hmajorant]
     rw [fintypeAverage_mul_sum]
-    simpa only [biasedK] using
-      (scaled_sum_average_weightedCandidate_le
+    have hweighted :=
+      scaled_sum_average_weightedCandidate_le
         (ι := BiasedCoordinate j) (biasedRadius j)
         (biasedAnchor j x.val)
         (fun S ↦ biasedQuery j x.val S)
-        (fun S ↦ biasedCandidateOracle_injective hno S))
+        (fun S ↦ biasedCandidateOracle_injective hno S)
+    with_unfolding_all exact hweighted
 
 /-! Pointwise collision/bad/good domination -/
 
