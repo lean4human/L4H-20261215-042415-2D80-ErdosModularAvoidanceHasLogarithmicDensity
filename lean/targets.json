@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "742f37c54e04fe1c5757cf067627656fab590be7b5e20fcc11fc8d90a4373148",
-      "source": {
-        "revision": "fc466fce49dc8ccc8a078875ccbb3b7d44b911a5",
-        "path": "README.md",
-        "sha256": "59ca2d217e71c2fdbf8bae491a3e7bbee23bf0a18e9bf96d35ee8933ec6ae2e8",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Some unsolved problems (1961), item 26, printed pp. 235–236. The question and equations (I.26.1) and (I.26.2) are on printed p. 236, PDF p. 16.",
-        "prior_credit": "Davenport and Erdős proved existence of logarithmic density for the multiples case. The pinned Formal Conjectures entry reports a counterexample to the general question by S. Wang with GPT-5.6 and links two formalizations. Shouqiao Wang provided the counterexample and its Lean formalization."
-      },
       "reading": {
         "en": {
           "statement": "Let $A\\subseteq\\mathbb{Z}_{>0}$ be a set of moduli. For each $n\\in A$, choose a set $X_n\\subseteq\\mathbb{Z}/n\\mathbb{Z}$ of forbidden residue classes. Define the set of surviving positive integers by\n\n$$B=\\left\\{m\\in\\mathbb{Z}_{>0}\\mid m\\bmod n\\notin X_n\\ \\text{for every }n\\in A\\text{ with }n<m\\right\\}.$$\n\nMust $B$ have a logarithmic density for every such family? In other words, does the following limit exist in $\\mathbb{R}$ as the real cutoff $x$ tends to infinity?\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{\\log x}\\sum_{\\substack{m\\in B\\\\m<x}}\\frac{1}{m}.$$",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 486 题的同余规避集对数密度问题",
           "value": "形式化明确每个模数开始生效的时点，并保留各模数的全部禁止余数类，从而可针对同一极限验收对数密度不存在的反例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "等号边界可改变个别整数的归属。实数截点 x 的有限和严格排除 m=x，自然数零亦被过滤。",
+        "correspondence": {
+          "conclusion": "固定目标询问每一族余数禁集的存活集是否都有实数对数密度。Wang 定理 1.1 的上下极限界给出完整否定答案。",
+          "correspondence": "Wang 注 1.2 表明，同一族参数下严格保留集比含等号保留集多出的部分为本原集，由 Behrend 得对数密度零。两种平均的差趋于零。",
+          "definitions": "正整数上的同余排除用 ZMod n 的集合成员关系表达。未选模数的禁集为空，m 正性由筛选守卫表达。",
+          "hypotheses": "任意正模数和任意禁止余数族均可使用。有限有效模数情形最终周期，对数密度存在。",
+          "reviewer": "site-review-Crau7VK2LRYwViDy0YITBQVskdCaBbLaBF1VY9PzR6U",
+          "scope": "本次审核覆盖二语题面、来源关系、完整命题及固定否证记录的陈述对应。以固定 Formal Conjectures 条目的说明核对被引形式化的范围。",
+          "source_statement": "Erdős 1961 年第 26 问，印刷页 236（PDF 第 16 页），式（I.26.1）采用 b≥a_i，式（I.26.2）询问按 b_i<x 加权的极限是否存在。"
+        },
+        "dependencies": "Er61 第 25 问和第 26 问、Wang 注 1.2 及定理 1.1、固定 Formal Conjectures 条目及冻结审阅坐标。",
+        "domains": "模数、待筛整数均为正整数，余数取于 ZMod n，截点及极限为实数。",
+        "evidence": {
+          "audit_sha256": "e225c79796362d8ff9c974cd197dc1fa4c4232842ca5ca31e71c841b098820ee",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fee786d1f7e7d176a607b9c191e46e1be89220b7e6593854044ac5e4c4e9757e"
+        },
+        "nonvacuity": "例如只禁模数二的零余数，严格版额外保留 2。Wang 的非收敛反例同时落在两个版本的整体问题范围。",
+        "preparer": "site-publication-fc466fce49dc8ccc8a078875ccbb3b7d44b911a5",
+        "reviewer": "site-review-Crau7VK2LRYwViDy0YITBQVskdCaBbLaBF1VY9PzR6U",
+        "source_sha256": "59ca2d217e71c2fdbf8bae491a3e7bbee23bf0a18e9bf96d35ee8933ec6ae2e8",
+        "target_digest": "742f37c54e04fe1c5757cf067627656fab590be7b5e20fcc11fc8d90a4373148"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some unsolved problems (1961), item 26, printed pp. 235–236. The question and equations (I.26.1) and (I.26.2) are on printed p. 236, PDF p. 16.",
+        "path": "README.md",
+        "prior_credit": "Davenport and Erdős proved existence of logarithmic density for the multiples case. The pinned Formal Conjectures entry reports a counterexample to the general question by S. Wang with GPT-5.6 and links two formalizations. Shouqiao Wang provided the counterexample and its Lean formalization.",
+        "revision": "fc466fce49dc8ccc8a078875ccbb3b7d44b911a5",
+        "sha256": "59ca2d217e71c2fdbf8bae491a3e7bbee23bf0a18e9bf96d35ee8933ec6ae2e8"
+      },
+      "state": "ready",
+      "target_digest": "742f37c54e04fe1c5757cf067627656fab590be7b5e20fcc11fc8d90a4373148"
     }
   }
 }
