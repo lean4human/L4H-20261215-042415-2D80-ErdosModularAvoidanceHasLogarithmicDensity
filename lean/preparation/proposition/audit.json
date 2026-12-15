@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 由后续守卫排除。模数一与全余数环允许出现，空集可用来停用模数。",
+      "clause": "all-positive-modulus-residue-families",
+      "conclusion": "Lean 的全称量词覆盖任意 A 和任意余数族，保持原问的一般性。",
+      "definitions": "ZMod n 是模 n 的剩余类环，Set (ZMod n) 表示该环的任意子集。",
+      "dependencies": "两种余数族的互译依赖空集没有成员，以及下文谓词只读取正模数。",
+      "hypotheses": "未选中的模数赋空集。反向可以取所有正模数为 A，或取非空禁止集的支撑。",
+      "nonvacuity": "取各余数集为空会保留所有正整数，取 A={2} 且 X₂={0} 会实际筛除整数。",
+      "quantifiers": "对每个正模数的禁止余数集同时任取，极限值在选定整个余数族之后才选取。",
+      "scope_and_credit": "Erdős 第 26 问讨论任意余数集，Davenport 与 Erdős 的倍数结论只覆盖零余数特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=m 时该模数未生效，n>m 时也未生效。m=0 不进入加权求和。",
+      "clause": "strict-survivor-predicate-as-stated",
+      "conclusion": "筛得集合恰为中文和英文都定义的严格版本 B，正整数一在严格版本中总会保留。",
+      "definitions": "存活谓词是正性与逐模数排除禁余数的合取，m 强制转换到 ZMod n 得其余数类。",
+      "dependencies": "对应性通过自然数到 ZMod n 的余数映射、守卫和余数集成员关系得到。",
+      "hypotheses": "严格生效边界为 n<m，条件适用的模数还须为正。未选模数用空集编码。",
+      "nonvacuity": "若 n=2 且只禁余数零，则 m=4 被筛除，m=3 通过模数二的检查。",
+      "quantifiers": "逐个正整数 m 检查每个满足 0<n<m 的自然数 n，空余数集使对应检查自动通过。",
+      "scope_and_credit": "严格边界和现代第 486 题、Wang 式（1.1）以及固定形式化条目的量词方向一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 A={2}、X₂={0} 时，m=2 在严格版保留，在含等号版被筛除。此时差集为 {2}。",
+      "clause": "inclusive-to-strict-log-density-in-english",
+      "conclusion": "差集为本原集。Behrend 给出其调和和为 o(log x)，两种归一化和之差趋于零。",
+      "definitions": "D=B₍严格₎∖B₍含等号₎，且 B₍含等号₎⊆B₍严格₎。D 中每个 d 属于 A 且 0∈X_d。",
+      "dependencies": "使用 Er61 第 236 页的含等号条件、Wang 注 1.2 的本原性反证和 Behrend 定理。",
+      "hypotheses": "若 D 中有 d<e 且 d 整除 e，模数 d 已在 e 处生效，并因 0∈X_d 排除 e。",
+      "nonvacuity": "该例中点态谓词有差异，两种对数密度仍同为二分之一。一般论证也涵盖无限差集。",
+      "quantifiers": "对每一固定模数集及余数族，先比较同一族产生的两套保留集，再对所有余数族量化。",
+      "scope_and_credit": "Erdős 给出原问，Wang 写出边界等价论证，Behrend 提供本原集对数密度零的定理。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许有限或无限的正模数集。即使两种保留集在个别整数上的归属不同，密度论证仍成立。",
+      "clause": "inclusive-to-strict-log-density-in-chinese",
+      "conclusion": "差集的对数平均趋于零，因此两边的极限同时存在或同时不存在，存在时实数值相同。",
+      "definitions": "对数平均用小于 x 的正整数之倒数和除以 log x，两种平均之差是差集的同类平均。",
+      "dependencies": "归一化差值的极限由本原性与 Behrend 定理给出，随后使用实数极限的加减规则。",
+      "hypotheses": "含等号版本额外检查 n=m。对于在这一处被额外删除的整数，自身模数必须禁止零余数。",
+      "nonvacuity": "一个严格版本反例直接给出含等号版的反例。一个证明严格版全称命题的证明也回答原问。",
+      "quantifiers": "中文陈述覆盖每一固定余数族。对任意实数截点 x>1，比较同一族的两种对数平均。",
+      "scope_and_credit": "中文题面保留 Er61 的边界来源，同时说明本站严格目标和 Wang 注 1.2 的关系。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整数截点排除恰等于 x 的项。非整数截点纳入其下方全部正整数。x≤1 的值不影响趋于正无穷的极限。",
+      "clause": "logarithmic-sum-and-strict-real-cutoff",
+      "conclusion": "有限和及分母 Real.log x 给出 Er61 式（I.26.2）所问的对数平均。",
+      "definitions": "Nat.ceil x 和 Finset.range 给出上界未取到的自然数范围，每项权重为实数 1/m。",
+      "dependencies": "使用自然数上取整、不含右端点的有限集合、实数自然对数与相同的倒数权重。",
+      "hypotheses": "m 为正。对最终的 x>1，m<Nat.ceil x 等价于实数不等式 m<x。",
+      "nonvacuity": "例如 x=3.2 时范围可包含 3，x=3 时范围只到 2，两者都先交于保留集。",
+      "quantifiers": "实数 x 沿正无穷变化。每个截点的有限和遍历保留集中严格小于 x 的正整数。",
+      "scope_and_credit": "原刊与王文均采用严格截点 m<x。正整数筛选同时防止把自然数零当成求和项。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "未选的正模数赋空集可保留反例的筛选结果，模数零和求和项零均被目标守卫排除。",
+      "clause": "universal-limit-and-fixed-disproof-direction",
+      "conclusion": "Wang 定理 1.1 给出同一平均的下极限至多 177/200、上极限至少 49/50，故否证该全称命题。",
+      "definitions": "Filter.Tendsto 的源过滤子是 Filter.atTop，目标是极限值 d 的邻域过滤子 nhds d。",
+      "dependencies": "这里交叉核对 Wang 定理 1.1、固定 Formal Conjectures 条目对实数截点形式化的说明和同版引文。",
+      "hypotheses": "没有对模数集稀疏性或余数类数量作限制，反例族同样在全称量词的范围内。",
+      "nonvacuity": "两个子序列界严格分离，因此反例排除每一个候选 d，覆盖整个密度存在性断言。",
+      "quantifiers": "对每个余数族存在一个实数 d。否证只需一个固定余数族，使该族的平均没有实数极限。",
+      "scope_and_credit": "冻结管理回读把固定 Lean 反例标为 prior-solution。Wang 署名论文，论文注明解法由 GPT-5.6 找到。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fee786d1f7e7d176a607b9c191e46e1be89220b7e6593854044ac5e4c4e9757e",
+  "repository": "lean4human/L4H-20261215-042415-2D80-ErdosModularAvoidanceHasLogarithmicDensity",
+  "reviewer_operation": "site-review-Crau7VK2LRYwViDy0YITBQVskdCaBbLaBF1VY9PzR6U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er61 第 236 页直接问含等号筛选的对数平均是否收敛。对同一族参数，严格保留集包含含等号保留集。两者差集中的 d 必须属于模数集且禁止零余数。若差集里另有 e>d 为 d 的倍数，则 d 在 e 处已严格生效，会筛去 e，推出矛盾。由 Behrend，差集的调和和是 o(log x)，两种平均之差趋于零，故存在性与取值逐族相同。点态差异可取 A={2}、X₂={0}、m=2。无效模数可删去。若非空禁集的支撑无限，按正整数递增列出即可使用原刊形式。支撑有限时，超过所有模数后筛选只取决于模其公倍数的余数，周期集的调和和为相应周期比例乘 log x 加 O(1)，故这类输入不改变全称问题。Lean 的严格截点和加权极限与题面一致。Wang 的一个反例覆盖整个原问，固定形式化条目记录了把实数截点反例转为全族表述的方向。",
+  "source_digest": "59ca2d217e71c2fdbf8bae491a3e7bbee23bf0a18e9bf96d35ee8933ec6ae2e8",
+  "target_id": "proposition"
+}
