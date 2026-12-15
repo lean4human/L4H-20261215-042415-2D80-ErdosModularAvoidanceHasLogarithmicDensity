@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-042415-2D80-ErdosModularAvoidanceHasLogarithmicDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "742f37c54e04fe1c5757cf067627656fab590be7b5e20fcc11fc8d90a4373148",
+      "source": {
+        "revision": "bbae5349dd817cc5a96997d2e15aa8c5d7e58409",
+        "path": "README.md",
+        "sha256": "28a3d0d1ce6561a5f6706c7403f1a1f98a00223a8582fad0916887bfa41a2303",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some unsolved problems (1961), item 26, printed pp. 235–236. The question and equations (I.26.1) and (I.26.2) are on printed p. 236, PDF p. 16.",
+        "prior_credit": "Davenport and Erdős proved existence of logarithmic density for the multiples case. The pinned Formal Conjectures entry reports a counterexample to the general question by S. Wang with GPT-5.6 and links two formalizations. Shouqiao Wang provided the counterexample and its Lean formalization."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $A\\subseteq\\mathbb{Z}_{>0}$ be a set of moduli. For each $n\\in A$, choose a set $X_n\\subseteq\\mathbb{Z}/n\\mathbb{Z}$ of forbidden residue classes. Define the set of surviving positive integers by\n\n$$B=\\left\\{m\\in\\mathbb{Z}_{>0}\\mid m\\bmod n\\notin X_n\\ \\text{for every }n\\in A\\text{ with }n<m\\right\\}.$$\n\nMust $B$ have a logarithmic density for every such family? In other words, does the following limit exist in $\\mathbb{R}$ as the real cutoff $x$ tends to infinity?\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{\\log x}\\sum_{\\substack{m\\in B\\\\m<x}}\\frac{1}{m}.$$",
+          "title": "Erdős Problem 486 on logarithmic density under modular avoidance",
+          "value": "The target specifies when each modulus starts to apply and allows all forbidden residue classes at each modulus. It gives a precise statement for checking a counterexample to logarithmic density."
+        },
+        "zh": {
+          "statement": "设 $A\\subseteq\\mathbb{Z}_{>0}$ 是一组模数。对每个 $n\\in A$，任取一组禁止的余数类 $X_n\\subseteq\\mathbb{Z}/n\\mathbb{Z}$。定义仍然保留的正整数所成的集合\n\n$$B=\\left\\{m\\in\\mathbb{Z}_{>0}\\mid \\text{对每个满足 }n<m\\text{ 的 }n\\in A,\\ m\\bmod n\\notin X_n\\right\\}.$$\n\n对每组这样的余数集，$B$ 是否都有对数密度？也就是说，当实数截点 $x$ 趋于无穷时，下列极限是否在 $\\mathbb{R}$ 中存在？\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{\\log x}\\sum_{\\substack{m\\in B\\\\m<x}}\\frac{1}{m}.$$",
+          "title": "Erdős 第 486 题的同余规避集对数密度问题",
+          "value": "形式化明确每个模数开始生效的时点，并保留各模数的全部禁止余数类，从而可针对同一极限验收对数密度不存在的反例。"
+        }
+      }
+    }
+  }
 }
