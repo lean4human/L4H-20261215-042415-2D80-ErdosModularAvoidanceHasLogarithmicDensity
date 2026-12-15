@@ -176,7 +176,10 @@ theorem exists_candidate_of_isBiasedCovered {j : ℕ} (hj : 400 ≤ j)
           reduceBiasedPeriod j S x := by
             simp [reduceBiasedPeriod, ZMod.castHom_apply]
       _ = (m : ZMod (biasedModulus j S)) := by
-        simpa only [S, colouredModulus] using hx
+        with_unfolding_all
+          change reduceBiasedPeriod j (selectedPrimes j c m) x =
+            (m : ZMod (colouredModulus j c m))
+          exact hx
   have hmCandidate : m ∈
       candidateEndpoints j S (x.val : ZMod (biasedModulus j S)) := by
     rw [candidateEndpoints, Finset.mem_filter]

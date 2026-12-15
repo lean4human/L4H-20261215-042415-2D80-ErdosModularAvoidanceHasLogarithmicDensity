@@ -295,7 +295,17 @@ theorem isBiasedCoveredNat_iff (j : ℕ) (c : BiasedColoring j) (n : ℕ) :
       ∃ m ∈ biasedEndpoints j,
         (n : ZMod (colouredModulus j c m)) =
           (m : ZMod (colouredModulus j c m)) := by
-  simp only [IsBiasedCoveredNat, IsBiasedCovered, colouredModulus, map_natCast]
+  unfold IsBiasedCoveredNat IsBiasedCovered
+  with_unfolding_all
+    have hreduce (m : ℕ) :
+        reduceBiasedPeriod j (selectedPrimes j c m) (n : ZMod (biasedPeriod j)) =
+          (n : ZMod (biasedModulus j (selectedPrimes j c m))) :=
+      map_natCast (reduceBiasedPeriod j (selectedPrimes j c m)) n
+    constructor
+    · rintro ⟨m, hm, h⟩
+      exact ⟨m, hm, (hreduce m).symm.trans h⟩
+    · rintro ⟨m, hm, h⟩
+      exact ⟨m, hm, (hreduce m).trans h⟩
 
 theorem mem_finiteBiasedSafeResidues_iff
     (c : (j : ℕ) → BiasedColoring j) (J : Finset ℕ) (n : ℕ) :
