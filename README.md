@@ -18,6 +18,38 @@ Paul Erdős, Some unsolved problems, 1961, item 26, printed pages 235–236. The
 
 The modulus set $A$ may be finite or infinite. The set $X_n$ may be any subset of the residue ring, including the empty set or the whole ring. The condition for modulus $n$ first applies to positive integers $m$ with $m>n$.
 
+## Source attribution
+
+Authors: Paul Erdős
+
+Location: Some unsolved problems (1961), item 26, printed pp. 235–236. The question and equations (I.26.1) and (I.26.2) are on printed p. 236, PDF p. 16.
+
+Davenport and Erdős proved existence of logarithmic density for the multiples case. The pinned Formal Conjectures entry reports a counterexample to the general question by S. Wang with GPT-5.6 and links two formalizations. Shouqiao Wang provided the counterexample and its Lean formalization.
+
+Previous manuscript commit: `bbae5349dd817cc5a96997d2e15aa8c5d7e58409`
+
+## 中文题名
+
+Erdős 第 486 题的同余规避集对数密度问题
+
+## 中文题面
+
+设 $A\subseteq\mathbb{Z}_{>0}$ 是一组模数。对每个 $n\in A$，任取一组禁止的余数类 $X_n\subseteq\mathbb{Z}/n\mathbb{Z}$。定义仍然保留的正整数所成的集合
+
+$$B=\left\{m\in\mathbb{Z}_{>0}\mid \text{对每个满足 }n<m\text{ 的 }n\in A,\ m\bmod n\notin X_n\right\}.$$
+
+对每组这样的余数集，$B$ 是否都有对数密度？也就是说，当实数截点 $x$ 趋于无穷时，下列极限是否在 $\mathbb{R}$ 中存在？
+
+$$\lim_{x\to+\infty}\frac{1}{\log x}\sum_{\substack{m\in B\\m<x}}\frac{1}{m}.$$
+
+## 中文假设
+
+模数集 $A$ 可以是有限集或无限集。$X_n$ 可以是余数环的任意子集，包括空集和整个余数环。模数 $n$ 的限制只在正整数 $m>n$ 时生效。
+
+## 中文来源说明
+
+Paul Erdős，《Some unsolved problems》，1961 年，印刷页 235–236，第 26 问。印刷页 236 的 (I.26.1) 给出同余条件，(I.26.2) 给出对数密度极限。现代索引编号为 Erdős 第 486 题。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
