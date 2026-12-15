@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A\\subseteq\\mathbb{Z}_{>0}$ be a set of moduli. For each $n\\in A$, choose a set $X_n\\subseteq\\mathbb{Z}/n\\mathbb{Z}$ of forbidden residue classes.",
+      "id": "all-positive-modulus-residue-families",
+      "lean_fragment": "∀ X : (n : ℕ) → Set (ZMod n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$B=\\left\\{m\\in\\mathbb{Z}_{>0}\\mid \\text{对每个满足 }n<m\\text{ 的 }n\\in A,\\ m\\bmod n\\notin X_n\\right\\}.$$",
+      "id": "strict-survivor-predicate-as-stated",
+      "lean_fragment": "(fun m : ℕ => 0 < m ∧\n                  ∀ n : ℕ, 0 < n → n < m → (m : ZMod n) ∉ X n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The printed formula (I.26.1) starts applying the modulus at equality. Here the strict convention is used, as in the modern index and the fixed Lean disproof. Remark 1.2 of Wang’s paper proves that the difference of the two survivor sets is a primitive set of logarithmic density zero, so both conventions yield the same density question.",
+      "id": "inclusive-to-strict-log-density-in-english",
+      "lean_fragment": "∀ n : ℕ, 0 < n → n < m → (m : ZMod n) ∉ X n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "原刊式（I.26.1）从待判整数等于模数时开始筛除。这里沿现行索引和固定 Lean 否证采用严格界。Wang 论文注 1.2 证明两种保留集的差集是对数密度为零的本原集，因此两种约定下对数密度的存在性和取值相同。",
+      "id": "inclusive-to-strict-log-density-in-chinese",
+      "lean_fragment": "∀ n : ℕ, 0 < n → n < m → (m : ZMod n) ∉ X n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{x\\to+\\infty}\\frac{1}{\\log x}\\sum_{\\substack{m\\in B\\\\m<x}}\\frac{1}{m}.$$",
+      "id": "logarithmic-sum-and-strict-real-cutoff",
+      "lean_fragment": "(fun x : ℝ =>\n            (Finset.sum\n              ((Finset.range (Nat.ceil x)).filter\n                (fun m : ℕ => 0 < m ∧\n                  ∀ n : ℕ, 0 < n → n < m → (m : ZMod n) ∉ X n))\n              (fun m : ℕ => (1 : ℝ) / (m : ℝ))) / Real.log x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must $B$ have a logarithmic density for every such family? In other words, does the following limit exist in $\\mathbb{R}$ as the real cutoff $x$ tends to infinity?",
+      "id": "universal-limit-and-fixed-disproof-direction",
+      "lean_fragment": "∀ X : (n : ℕ) → Set (ZMod n),\n      ∃ d : ℝ,\n        Filter.Tendsto",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fc466fce49dc8ccc8a078875ccbb3b7d44b911a5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the universal convergence question with strict activation and a real cutoff. The counterexample disproves it, and the primitive-set argument transfers the answer to the printed convention.",
+      "credit": "Paul Erdős stated the general question. Shouqiao Wang’s paper gives the counterexample, credits GPT-5.6 for finding the solution, and uses Behrend’s theorem to compare the two activation conventions.",
+      "motivation": "Ask whether arbitrary delayed exclusions of residue classes always leave a set with a logarithmic density.",
+      "statement": "Let $A\\subseteq\\mathbb{Z}_{>0}$ be a set of moduli. For each $n\\in A$, choose a set $X_n\\subseteq\\mathbb{Z}/n\\mathbb{Z}$ of forbidden residue classes. Define the set of surviving positive integers by\n\n$$B=\\left\\{m\\in\\mathbb{Z}_{>0}\\mid m\\bmod n\\notin X_n\\ \\text{for every }n\\in A\\text{ with }n<m\\right\\}.$$\n\nMust $B$ have a logarithmic density for every such family? In other words, does the following limit exist in $\\mathbb{R}$ as the real cutoff $x$ tends to infinity?\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{\\log x}\\sum_{\\substack{m\\in B\\\\m<x}}\\frac{1}{m}.$$",
+      "title": "Erdős Problem 486 on logarithmic density under modular avoidance"
+    },
+    "zh": {
+      "contribution": "冻结命题采用严格生效条件和实数截点完整陈述收敛问题。固定反例否证该命题，差集定理把否定答案转回原刊条件。",
+      "credit": "Paul Erdős 提出一般问题。Shouqiao Wang 发表反例，论文注明解法由 GPT-5.6 找到，并引用 Behrend 定理说明两种生效边界的关系。",
+      "motivation": "考察任意一族延迟生效的同余筛选是否总给出有对数密度的正整数集合。",
+      "statement": "设 $A\\subseteq\\mathbb{Z}_{>0}$ 是一组模数。对每个 $n\\in A$，任取一组禁止的余数类 $X_n\\subseteq\\mathbb{Z}/n\\mathbb{Z}$。定义仍然保留的正整数所成的集合\n\n$$B=\\left\\{m\\in\\mathbb{Z}_{>0}\\mid \\text{对每个满足 }n<m\\text{ 的 }n\\in A,\\ m\\bmod n\\notin X_n\\right\\}.$$\n\n对每组这样的余数集，$B$ 是否都有对数密度？也就是说，当实数截点 $x$ 趋于无穷时，下列极限是否在 $\\mathbb{R}$ 中存在？\n\n$$\\lim_{x\\to+\\infty}\\frac{1}{\\log x}\\sum_{\\substack{m\\in B\\\\m<x}}\\frac{1}{m}.$$",
+      "title": "Erdős 第 486 题的同余规避集对数密度问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-042415-2D80-ErdosModularAvoidanceHasLogarithmicDensity",
+  "review_scope": {
+    "boundary_cases": "等号边界可改变个别整数的归属。实数截点 x 的有限和严格排除 m=x，自然数零亦被过滤。",
+    "correspondence": {
+      "conclusion": "固定目标询问每一族余数禁集的存活集是否都有实数对数密度。Wang 定理 1.1 的上下极限界给出完整否定答案。",
+      "correspondence": "Wang 注 1.2 表明，同一族参数下严格保留集比含等号保留集多出的部分为本原集，由 Behrend 得对数密度零。两种平均的差趋于零。",
+      "definitions": "正整数上的同余排除用 ZMod n 的集合成员关系表达。未选模数的禁集为空，m 正性由筛选守卫表达。",
+      "hypotheses": "任意正模数和任意禁止余数族均可使用。有限有效模数情形最终周期，对数密度存在。",
+      "reviewer": "site-review-Crau7VK2LRYwViDy0YITBQVskdCaBbLaBF1VY9PzR6U",
+      "scope": "本次审核覆盖二语题面、来源关系、完整命题及固定否证记录的陈述对应。以固定 Formal Conjectures 条目的说明核对被引形式化的范围。",
+      "source_statement": "Erdős 1961 年第 26 问，印刷页 236（PDF 第 16 页），式（I.26.1）采用 b≥a_i，式（I.26.2）询问按 b_i<x 加权的极限是否存在。"
+    },
+    "dependencies": "Er61 第 25 问和第 26 问、Wang 注 1.2 及定理 1.1、固定 Formal Conjectures 条目及冻结审阅坐标。",
+    "domains": "模数、待筛整数均为正整数，余数取于 ZMod n，截点及极限为实数。",
+    "nonvacuity": "例如只禁模数二的零余数，严格版额外保留 2。Wang 的非收敛反例同时落在两个版本的整体问题范围。",
+    "preparer": "site-publication-fc466fce49dc8ccc8a078875ccbb3b7d44b911a5",
+    "reviewer": "site-review-Crau7VK2LRYwViDy0YITBQVskdCaBbLaBF1VY9PzR6U",
+    "source_sha256": "59ca2d217e71c2fdbf8bae491a3e7bbee23bf0a18e9bf96d35ee8933ec6ae2e8",
+    "target_digest": "742f37c54e04fe1c5757cf067627656fab590be7b5e20fcc11fc8d90a4373148"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some unsolved problems (1961), item 26, printed pp. 235–236. The question and equations (I.26.1) and (I.26.2) are on printed p. 236, PDF p. 16.",
+    "path": "README.md",
+    "prior_credit": "Davenport and Erdős proved existence of logarithmic density for the multiples case. The pinned Formal Conjectures entry reports a counterexample to the general question by S. Wang with GPT-5.6 and links two formalizations. Shouqiao Wang provided the counterexample and its Lean formalization.",
+    "revision": "fc466fce49dc8ccc8a078875ccbb3b7d44b911a5",
+    "sha256": "59ca2d217e71c2fdbf8bae491a3e7bbee23bf0a18e9bf96d35ee8933ec6ae2e8"
+  },
+  "source_digest": "59ca2d217e71c2fdbf8bae491a3e7bbee23bf0a18e9bf96d35ee8933ec6ae2e8",
+  "sources": {
+    "README.md": {
+      "sha256": "59ca2d217e71c2fdbf8bae491a3e7bbee23bf0a18e9bf96d35ee8933ec6ae2e8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  exact\n    ∀ X : (n : ℕ) → Set (ZMod n),\n      ∃ d : ℝ,\n        Filter.Tendsto\n          (fun x : ℝ =>\n            (Finset.sum\n              ((Finset.range (Nat.ceil x)).filter\n                (fun m : ℕ => 0 < m ∧\n                  ∀ n : ℕ, 0 < n → n < m → (m : ZMod n) ∉ X n))\n              (fun m : ℕ => (1 : ℝ) / (m : ℝ))) / Real.log x)\n          Filter.atTop (nhds d)\n)\n",
+    "state": "preparing",
+    "target_digest": "742f37c54e04fe1c5757cf067627656fab590be7b5e20fcc11fc8d90a4373148"
+  },
+  "target_id": "proposition"
+}
