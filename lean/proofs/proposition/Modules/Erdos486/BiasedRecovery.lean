@@ -295,8 +295,7 @@ theorem isBiasedCoveredNat_iff (j : ℕ) (c : BiasedColoring j) (n : ℕ) :
       ∃ m ∈ biasedEndpoints j,
         (n : ZMod (colouredModulus j c m)) =
           (m : ZMod (colouredModulus j c m)) := by
-  simp [IsBiasedCoveredNat, IsBiasedCovered, reduceBiasedPeriod,
-    colouredModulus]
+  simp only [IsBiasedCoveredNat, IsBiasedCovered, colouredModulus, map_natCast]
 
 theorem mem_finiteBiasedSafeResidues_iff
     (c : (j : ℕ) → BiasedColoring j) (J : Finset ℕ) (n : ℕ) :
